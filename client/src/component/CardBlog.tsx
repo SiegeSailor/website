@@ -9,7 +9,7 @@ export default function ({ className }: { className?: string }) {
     <CardBlock
       className={clsx(className, "border-white border-4 bg-slate-50")}
       href="/blog"
-      title="My Blog"
+      title="Let's Talk About Tech"
     >
       <CardBody className="space-y-2 mt-6">fdsafdsa</CardBody>
     </CardBlock>
