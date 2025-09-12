@@ -23,10 +23,26 @@ export default function () {
       width="100%"
       height="100%"
       options={{
-        responsive: true,
-        maintainAspectRatio: false,
-        indexAxis: "y",
         animation: { duration: 1500, easing: "easeOutElastic" },
+        indexAxis: "y",
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          datalabels: {
+            anchor: "start",
+            align: "end",
+            color: colors.default700,
+            font: {
+              size: 14,
+              weight: "normal",
+              family: "Roboto",
+            },
+            formatter: (_value, context) =>
+              context.chart.data.labels?.[context.dataIndex],
+          },
+          tooltip: { enabled: false },
+        },
+        responsive: true,
         scales: {
           x: {
             min: 0,
@@ -49,35 +65,19 @@ export default function () {
             },
           },
         },
-        plugins: {
-          legend: { display: false },
-          datalabels: {
-            anchor: "start",
-            align: "end",
-            color: colors.default700,
-            font: {
-              size: 14,
-              weight: "normal",
-              family: "Roboto",
-            },
-            formatter: (_value, context) =>
-              context.chart.data.labels?.[context.dataIndex],
-          },
-          tooltip: { enabled: false },
-        },
       }}
       data={{
         labels: TITLES,
         datasets: [
           {
-            data: PORTIONS,
-            backgroundColor: colors.default200,
-            hoverBackgroundColor: colors.default200,
+            barThickness: 28,
             borderRadius: {
               bottomRight: 8,
               topRight: 8,
             },
-            barThickness: 28,
+            backgroundColor: colors.default200,
+            data: PORTIONS,
+            hoverBackgroundColor: colors.default200,
           },
         ],
       }}
