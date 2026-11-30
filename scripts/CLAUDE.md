@@ -1,4 +1,4 @@
-# CLAUDE.md — scripts
+# CLAUDE.md — Scripts
 
 Shell scripts called by the workflows and by hand.
 

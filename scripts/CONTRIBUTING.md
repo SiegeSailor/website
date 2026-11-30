@@ -1,4 +1,4 @@
-# Contributing to scripts
+# Contributing to Scripts
 
 Read the [root guide](../CONTRIBUTING.md) first; this covers only what is specific to the shell scripts. They follow the [Shell Style Guide](https://google.github.io/styleguide/shellguide.html), and nothing lints them, so the shape below and the constraints in [`CLAUDE.md`](./CLAUDE.md) are the whole convention.
 

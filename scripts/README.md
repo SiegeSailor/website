@@ -1,4 +1,4 @@
-# scripts
+# Scripts
 
 The shell scripts the workflows and the operator call. Each one does a single job that would be awkward as an NPM script — here, fanning out HTTP requests. Every name reads `<technology>-<action>.sh`, so the file says which tool it drives before it is opened — [`CONTRIBUTING.md`](./CONTRIBUTING.md#adding-a-script) owns that rule.
 
