@@ -8,15 +8,15 @@ Site copy lives in [`settings/content.ts`](./settings/content.ts) as plain typed
 
 Folders and files are kebab-case, except `components/*`, which are PascalCase.
 
-| Folder                         | Holds                                                                                                  |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------ |
-| [`app/`](./app/)               | App Router routes, plus `manifest.ts`, `robots.ts`, `sitemap.ts`, and the error and loading boundaries |
-| [`components/`](./components/) | Small, focused components                                                                              |
-| [`helpers/`](./helpers/)       | Shared functions: `server/*` server-only, `client/*` client-only, `*` shared                           |
-| [`public/`](./public/)         | Static assets; article images in `public/images/<YYYY-MM-DD>/` named `Pascal-Case.ext`                 |
-| [`settings/`](./settings/)     | `constant.ts` (constants and route titles), `heads.ts` (metadata, viewport, fonts), `icons.ts`         |
-| [`stores/`](./stores/)         | Zustand stores: `article` (article list, seeded by `Entry`) and `chart` (theme colors for Mermaid)     |
-| [`styles/`](./styles/)         | Global CSS, the HeroUI theme plugin, and the Markdown and code-block styling                           |
+| Folder                         | Holds                                                                                                                   |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| [`app/`](./app/)               | App Router routes, plus `manifest.ts`, `robots.ts`, `sitemap.ts`, and the error and loading boundaries                  |
+| [`components/`](./components/) | Small, focused components                                                                                               |
+| [`helpers/`](./helpers/)       | Shared functions: `server/*` server-only, `client/*` client-only, `*` shared                                            |
+| [`public/`](./public/)         | Static assets; article images in `public/images/<YYYY-MM-DD>/` named `Pascal-Case.ext`                                  |
+| [`settings/`](./settings/)     | `constant.ts` (constants and route paths), `content.ts` (site copy), `heads.ts` (metadata, viewport, fonts), `icons.ts` |
+| [`stores/`](./stores/)         | Zustand stores: `article` (article list, seeded by `Entry`) and `chart` (theme colors for Mermaid)                      |
+| [`styles/`](./styles/)         | Global CSS, the HeroUI theme plugin, and the Markdown and code-block styling                                            |
 
 ## Routes
 
@@ -39,14 +39,13 @@ An article page adds `TableOfContents`, every heading indented by its depth plus
 
 ## Configuration Worth Knowing
 
-[`next.config.mjs`](./next.config.mjs) makes 5 decisions the rest of the code depends on:
+[`next.config.mjs`](./next.config.mjs) makes 4 decisions the rest of the code depends on:
 
-| Decision                                         | Consequence                                                                             |
-| ------------------------------------------------ | --------------------------------------------------------------------------------------- |
-| `.yaml` files load as raw text (`asset/source`)  | The dev server watches `../content/` and hot-reloads the pages built from it            |
-| Development proxies `/api/*` to the live site    | `npm run watch` loads real comments, and a comment posted locally is real and pending   |
-| SVGs import as React components through SVGR     | A `?url` suffix gives a plain URL instead                                               |
-| The export lands in `export/` rather than `out/` | Every deploy syncs `source/export/`                                                     |
-| `typedRoutes` type-checks route paths            | Paths stay in code while route _titles_ come from content, where a typo is a type error |
+| Decision                                         | Consequence                                                                                   |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| Development proxies `/api/*` to the live site    | `npm run watch` loads real comments, and a comment posted locally is real and pending         |
+| SVGs import as React components through SVGR     | A `?url` suffix gives a plain URL instead                                                     |
+| The export lands in `export/` rather than `out/` | Every deploy syncs `source/export/`                                                           |
+| `typedRoutes` type-checks route paths            | Paths stay in code, where a typo is a type error, while route _titles_ come from `content.ts` |
 
 See [`CONTRIBUTING.md`](./CONTRIBUTING.md) to work on it and [`CLAUDE.md`](./CLAUDE.md) for the constraints.

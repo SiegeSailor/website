@@ -7,10 +7,14 @@ Shell scripts called by the workflows and by hand.
 
 ## Constraints That Must Never Break
 
+Every script carries these 2:
+
 - **Guard the Working Directory First**: Test for a file or folder that only exists at the root, and fail with `[ERROR]` on stderr and exit 1 — never make a script work from its own directory instead, because the NPM scripts and the workflows all assume the root
 - **Never Prompt**: These may run unattended in CI, so anything that could block — a `sudo` password, a confirmation — must be detected and fail loudly instead
 
 ## Per-Script Constraints
+
+Each of these belongs to 1 script:
 
 - **`cloudfront-warm.sh` Reads the Deployed `sitemap.xml`**: Not the working tree, so it warms what is actually live even when the tree is ahead of it
 - **`dynamodb-moderate.sh` Is the Only Way a Comment Goes Public**: It writes production data directly, and it validates the post and comment ID before splicing them into a key, so keep that check in front of any new action

@@ -60,6 +60,8 @@ Actions are named the way GitHub's own are, `<action>-<technology>` (`setup-work
 
 ## What Every Workflow Carries
 
+A new workflow is not done until it has each of these:
+
 - The schema comment on line 1: `# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json`
 - A `paths:` filter that includes the workflow's own file, so a change to it is exercised, plus `.github/actions/**` on `push-verify.yml`, the one workflow that exists to exercise the shared actions — the `main:` workflows deliberately omit it, because a CI-only change must not deploy production
 - A `concurrency.group` named after the workflow, with `cancel-in-progress: true` only where a superseded run is worthless and never on a deploy or a release

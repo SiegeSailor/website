@@ -10,6 +10,8 @@ Root scripts delegate and never implement: each one calls its counterpart in the
 
 ## Commands
 
+Every command runs from the root:
+
 | Command             | Does                                         |
 | ------------------- | -------------------------------------------- |
 | `npm ci`            | Install from the root lockfile               |

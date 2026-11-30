@@ -16,6 +16,8 @@ aws sts get-caller-identity  # verify the account and user
 
 ## The Command Flow
 
+Every change goes through the same sequence:
+
 ```shell
 cd infrastructure/
 terraform init
@@ -34,15 +36,16 @@ Only needed when the workflow cannot run. Build first, then sync the export and 
 
 ```shell
 npm run build
-bash scripts/docker-copy.sh "source/website/export/documents"
 (cd infrastructure/
-aws s3 sync ../source/website/export "s3://$(terraform output -raw site_bucket_name)" --delete --exclude "*.DS_Store"
+aws s3 sync ../source/export "s3://$(terraform output -raw site_bucket_name)" --delete --exclude "*.DS_Store"
 aws cloudfront create-invalidation --distribution-id "$(terraform output -raw cloudfront_distribution_id)" --paths "/*")
 ```
 
 An invalidation empties the edge caches, so the first visitor to each page pays for a full origin fetch. Running `cloudfront-warm.sh` afterwards absorbs that — [`scripts/README.md`](../scripts/README.md) says what it does and how to run it.
 
 ## Adding a Resource
+
+A new resource follows the conventions the existing ones already carry:
 
 - **Attach the Tags**: `local.shared_tags`, or `local.module_tags` when the resource belongs to the site itself rather than the account
 - **Build the Name from `locals`**: Never write `siegesailor-website-production-…` into a resource
