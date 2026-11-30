@@ -42,4 +42,4 @@ These are rules that hold everywhere. Each is stated in full where it is linked;
 | [`infrastructure/CLAUDE.md`](./infrastructure/CLAUDE.md) | Never apply Terraform without confirmation         |
 | [`source/CLAUDE.md`](./source/CLAUDE.md)                 | Keep everything under `app/` statically exportable |
 
-Commit messages follow the `conventions:commit` skill from [`SiegeSailor/claude-plugins-marketplace`](https://github.com/SiegeSailor/claude-plugins-marketplace), which reads the scope table above.
+Commit messages follow the `conventions:commit` skill, which reads the scope table above, and documents follow the `conventions:document` skill, both from [`SiegeSailor/claude-plugins-marketplace`](https://github.com/SiegeSailor/claude-plugins-marketplace).

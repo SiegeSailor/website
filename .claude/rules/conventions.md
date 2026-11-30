@@ -18,5 +18,3 @@ And these repository rules:
 
 - **Keep Code Comments Minimal**: State only the constraints the code cannot show
 - **Match Adjacent Files**: Follow the format and style of the files beside what is being added or edited
-
-The documents follow [`documentation.md`](./documentation.md), which owns which document a fact belongs to and the writing style all of them share.
