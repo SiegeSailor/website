@@ -77,7 +77,7 @@ function Comment({
   );
 }
 
-export default function ({ post }: Readonly<{ post: string }>) {
+export default function ({ article }: Readonly<{ article: string }>) {
   const section = useRef<HTMLElement>(null);
   const field = useRef<HTMLTextAreaElement>(null);
   const [comments, setComments] = useState<TComment[]>();
@@ -95,7 +95,7 @@ export default function ({ post }: Readonly<{ post: string }>) {
   // reader reaches them instead of pushing the footer down under them.
   useEffect(() => {
     let isCurrent = true;
-    fetch(`${ENDPOINT}?post=${post}`)
+    fetch(`${ENDPOINT}?post=${article}`)
       .then((response) => {
         if (!response.ok) throw new Error(response.statusText);
         return response.json() as Promise<{ comments: TComment[] }>;
@@ -113,7 +113,7 @@ export default function ({ post }: Readonly<{ post: string }>) {
     return () => {
       isCurrent = false;
     };
-  }, [post]);
+  }, [article]);
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -135,7 +135,7 @@ export default function ({ post }: Readonly<{ post: string }>) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          post,
+          post: article,
           parentId: parent?.id ?? null,
           name,
           body,

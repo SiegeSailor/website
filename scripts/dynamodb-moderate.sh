@@ -5,7 +5,7 @@
 #
 # Every new comment is stored as "pending" and only this script changes that,
 # so nothing reaches readers without passing through here. CloudFront caches a
-# post's comments for 60 seconds, so a change shows within a minute.
+# article's comments for 60 seconds, so a change shows within a minute.
 
 set -o errexit
 
@@ -15,7 +15,7 @@ readonly YELLOW="\033[1;33m"
 readonly NONE="\033[0m"
 
 readonly TABLE="siegesailor-website-production-comments"
-readonly PATTERN_POST="^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+readonly PATTERN_ARTICLE="^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
 readonly PATTERN_ID="^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z#[0-9a-f]{4}$"
 
 #######################################
@@ -35,15 +35,15 @@ to_json_string() {
 }
 
 #######################################
-# Exit unless a post and a comment ID have the shape the API writes, since both
+# Exit unless an article and a comment ID have the shape the API writes, since both
 # are spliced into the key.
 # Arguments:
-#   $1 - Post date
+#   $1 - Article date
 #   $2 - Comment ID
 #######################################
 require_key() {
-  if [[ ! "$1" =~ ${PATTERN_POST} ]] || [[ ! "$2" =~ ${PATTERN_ID} ]]; then
-    echo -e "${YELLOW}[ERROR] Expected a YYYY-MM-DD post and a comment ID from \"list\", got \"$1\" and \"$2\"${NONE}" >&2
+  if [[ ! "$1" =~ ${PATTERN_ARTICLE} ]] || [[ ! "$2" =~ ${PATTERN_ID} ]]; then
+    echo -e "${YELLOW}[ERROR] Expected a YYYY-MM-DD article and a comment ID from \"list\", got \"$1\" and \"$2\"${NONE}" >&2
     exit 1
   fi
 }
@@ -53,7 +53,7 @@ require_key() {
 # Globals:
 #   TABLE
 # Outputs:
-#   One comment per line: post, ID, name, parent ID, body
+#   One comment per line: article, ID, name, parent ID, body
 #######################################
 list_pending() {
   aws dynamodb scan --no-cli-pager \
@@ -70,7 +70,7 @@ list_pending() {
 # Globals:
 #   TABLE
 # Arguments:
-#   $1 - Post date
+#   $1 - Article date
 #   $2 - Comment ID
 #   $3 - Status: approved or rejected
 #######################################
@@ -90,7 +90,7 @@ set_status() {
 # Globals:
 #   TABLE
 # Arguments:
-#   $1 - Post date
+#   $1 - Article date
 #   $2 - ID of the top-level comment being answered
 #   $3 - Reply text
 #   $4 - Author name
@@ -140,7 +140,7 @@ reply() {
 #   TABLE
 # Arguments:
 #   $1 - Action: list, approve, reject, or reply (default: list)
-#   $2 - Post date, for every action but list
+#   $2 - Article date, for every action but list
 #   $3 - Comment ID, for every action but list
 #   $4 - Reply text, for reply
 #   $5 - Author name, for reply (default: Jin Yu Zhang)

@@ -9,7 +9,7 @@ import { createGlobalMetadata } from "@/settings/heads";
 import { getSite } from "@/settings/content";
 import Comments from "@/components/Comments";
 import Markdown from "@/components/Markdown";
-import MorePosts from "@/components/MorePosts";
+import MoreArticles from "@/components/MoreArticles";
 import TableOfContents from "@/components/TableOfContents";
 
 type TParams = Readonly<{ date: string }>;
@@ -89,7 +89,7 @@ export default async function ({
         href="/"
         className="font-mono text-tiny text-default-500 hover:text-foreground transition-colors"
       >
-        ← Posts
+        ← Articles
       </NextLink>
 
       <h1
@@ -168,9 +168,9 @@ export default async function ({
         </nav>
       )}
 
-      <MorePosts category={metadata.category} posts={related} />
+      <MoreArticles category={metadata.category} articles={related} />
 
-      <Comments post={metadata.date} />
+      <Comments article={metadata.date} />
     </article>
   );
 }

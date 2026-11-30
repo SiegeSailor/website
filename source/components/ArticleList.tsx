@@ -15,7 +15,7 @@ import { SearchIcon } from "lucide-react";
 
 import type { TFacet } from "@/helpers/article";
 
-export type TPost = Readonly<{
+export type TArticleSummary = Readonly<{
   date: string;
   title: string;
   minutes: number;
@@ -117,7 +117,9 @@ function SearchListener({
   return null;
 }
 
-export default function PostList({ posts }: Readonly<{ posts: TPost[] }>) {
+export default function ArticleList({
+  articles,
+}: Readonly<{ articles: TArticleSummary[] }>) {
   const [query, setQuery] = useState("");
   const [picked, setPicked] = useState<Record<TFacet, ReadonlySet<string>>>({
     category: new Set(),
@@ -128,10 +130,10 @@ export default function PostList({ posts }: Readonly<{ posts: TPost[] }>) {
 
   const facets = useMemo(
     () => ({
-      category: tally(posts.map((post) => [post.category])),
-      tech: tally(posts.map((post) => post.technologies)),
+      category: tally(articles.map((article) => [article.category])),
+      tech: tally(articles.map((article) => article.technologies)),
     }),
-    [posts],
+    [articles],
   );
 
   const { named, rest } = useMemo(
@@ -155,32 +157,33 @@ export default function PostList({ posts }: Readonly<{ posts: TPost[] }>) {
 
   const filtered = useMemo(
     () =>
-      posts.filter(
-        (post) =>
-          (!selected.category.size || selected.category.has(post.category)) &&
+      articles.filter(
+        (article) =>
+          (!selected.category.size ||
+            selected.category.has(article.category)) &&
           (!selected.tech.size ||
-            post.technologies.some((item) => selected.tech.has(item))) &&
+            article.technologies.some((item) => selected.tech.has(item))) &&
           (!rest ||
             [
-              post.title,
-              post.description,
-              post.category,
-              post.technologies.join(" "),
+              article.title,
+              article.description,
+              article.category,
+              article.technologies.join(" "),
             ]
               .join(" ")
               .toLowerCase()
               .includes(rest)),
       ),
-    [posts, selected, rest],
+    [articles, selected, rest],
   );
 
   const groups = useMemo(() => {
-    const byYear = new Map<string, TPost[]>();
-    for (const post of filtered) {
-      const year = post.date.slice(0, 4);
+    const byYear = new Map<string, TArticleSummary[]>();
+    for (const article of filtered) {
+      const year = article.date.slice(0, 4);
       const bucket = byYear.get(year);
-      if (bucket) bucket.push(post);
-      else byYear.set(year, [post]);
+      if (bucket) bucket.push(article);
+      else byYear.set(year, [article]);
     }
     return Array.from(byYear.entries());
   }, [filtered]);
@@ -254,8 +257,8 @@ export default function PostList({ posts }: Readonly<{ posts: TPost[] }>) {
         <input
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Filter posts by title, topic, or technologies…"
-          aria-label="Filter posts"
+          placeholder="Filter articles by title, topic, or technologies…"
+          aria-label="Filter articles"
           className="w-full bg-transparent outline-none text-small placeholder:text-default-500"
         />
       </div>
@@ -307,8 +310,8 @@ export default function PostList({ posts }: Readonly<{ posts: TPost[] }>) {
 
       <p className="mt-4 flex items-baseline gap-3 font-mono text-tiny text-default-500">
         {isFiltering
-          ? `${filtered.length} of ${posts.length} posts`
-          : `${posts.length} posts`}
+          ? `${filtered.length} of ${articles.length} articles`
+          : `${articles.length} articles`}
         {isFiltering && (
           <button
             type="button"
@@ -325,30 +328,30 @@ export default function PostList({ posts }: Readonly<{ posts: TPost[] }>) {
           <h2 className="font-mono text-tiny tracking-[0.2em] text-default-500 mt-8 mb-1">
             {year}
           </h2>
-          {entries.map((post) => (
+          {entries.map((article) => (
             <NextLink
-              key={post.route}
-              href={post.route}
+              key={article.route}
+              href={article.route}
               className="group block py-3 border-t border-default-200"
             >
               <div className="flex items-baseline gap-4">
                 <span className="font-mono text-tiny tabular-nums text-default-500 w-14 shrink-0 group-hover:underline">
-                  {monthDay(post.date)}
+                  {monthDay(article.date)}
                 </span>
                 <div className="flex-1 flex flex-col gap-1">
                   <p className="flex-1 text-medium font-medium leading-snug tracking-tight underline-offset-4 decoration-1 group-hover:underline">
-                    {post.title}
+                    {article.title}
                   </p>
                   <p className="mt-1 sm:pl-pl18 text-small text-default-500 leading-normal line-clamp-2 group-hover:underline">
-                    {post.description}
+                    {article.description}
                   </p>
                   <p className="mt-1 sm:pl-pl18 font-mono text-[0.65rem] uppercase tracking-wider text-default-500 group-hover:underline">
-                    {post.isDraft && "Draft · "}
-                    {post.category}
+                    {article.isDraft && "Draft · "}
+                    {article.category}
                   </p>
                 </div>
                 <span className="font-mono text-tiny text-default-500 shrink-0 group-hover:underline">
-                  {post.minutes} min
+                  {article.minutes} min
                 </span>
               </div>
             </NextLink>
@@ -358,7 +361,7 @@ export default function PostList({ posts }: Readonly<{ posts: TPost[] }>) {
 
       {filtered.length === 0 && (
         <p className="font-mono text-small text-default-500 py-10">
-          No posts match that filter.
+          No articles match that filter.
         </p>
       )}
     </div>

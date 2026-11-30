@@ -3,7 +3,7 @@ import { Link2Icon } from "lucide-react";
 import type { Route } from "next";
 import clsx from "clsx";
 
-// Every level stays below the article title (1.7rem, medium) on the post page.
+// Every level stays below the article title (1.7rem, medium) on the article page.
 const LEVEL_TO_CLASSNAMES: Readonly<Record<1 | 2 | 3 | 4 | 5 | 6, string>> = {
   1: "text-[1.45rem] leading-snug font-medium tracking-tight",
   2: "text-xl leading-snug font-medium tracking-tight",

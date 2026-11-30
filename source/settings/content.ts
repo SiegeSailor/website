@@ -97,7 +97,7 @@ const PROJECTS: TProject[] = [
     stage: "Production",
     href: "https://github.com/SiegeSailor/website",
     description:
-      "This site — a statically exported *Next.js* application served from *AWS S3* behind *CloudFront*, with markdown-driven posts, in-site search, and a single-source résumé build system. Built with *TailwindCSS*, *HeroUI*, the *UnifiedJS* ecosystem, *Mermaid*, and *Zustand*.",
+      "This site — a statically exported *Next.js* application served from *AWS S3* behind *CloudFront*, with markdown-driven articles, in-site search, and a single-source résumé build system. Built with *TailwindCSS*, *HeroUI*, the *UnifiedJS* ecosystem, *Mermaid*, and *Zustand*.",
   },
   {
     title: "Terminal Sigma",

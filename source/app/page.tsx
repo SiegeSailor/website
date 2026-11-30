@@ -4,7 +4,7 @@ import { createPageTitle } from "@/helpers/utility";
 import { ROUTES } from "@/settings/constant";
 import { getArticles } from "@/helpers/server/article";
 import { getHome, getSite } from "@/settings/content";
-import PostList, { type TPost } from "@/components/PostList";
+import ArticleList, { type TArticleSummary } from "@/components/ArticleList";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { site, titleOf } = await getSite();
@@ -28,7 +28,7 @@ export default async function () {
     getHome(),
   ]);
 
-  const posts: TPost[] = articles.map((article) => ({
+  const summaries: TArticleSummary[] = articles.map((article) => ({
     date: article.metadata.date,
     title: article.metadata.title,
     minutes: article.metadata.minutes,
@@ -62,7 +62,7 @@ export default async function () {
         <p className="mt-3 text-default-500 leading-relaxed">{profile.intro}</p>
       </div>
 
-      <PostList posts={posts} />
+      <ArticleList articles={summaries} />
     </section>
   );
 }
