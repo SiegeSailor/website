@@ -17,4 +17,4 @@ Every script carries these 2:
 Each of these belongs to 1 script:
 
 - **`cloudfront-warm.sh` Reads the Deployed `sitemap.xml`**: Not the working tree, so it warms what is actually live even when the tree is ahead of it
-- **`dynamodb-moderate.sh` Is the Only Way a Comment Goes Public**: It writes production data directly, and it validates the post and comment ID before splicing them into a key, so keep that check in front of any new action
+- **`dynamodb-moderate.sh` Is the Only Way a Comment Goes Public**: It writes production data directly, and it validates the article and comment ID before splicing them into a key, so keep that check in front of any new action

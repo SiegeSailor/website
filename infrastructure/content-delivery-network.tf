@@ -52,7 +52,7 @@ resource "aws_cloudfront_cache_policy" "web_short_ttl" {
 
 resource "aws_cloudfront_cache_policy" "comments" {
   name        = "${local.comments_name}-short-ttl"
-  comment     = "One minute per post for approved comments."
+  comment     = "One minute per article for approved comments."
   default_ttl = 60
   max_ttl     = 60
   min_ttl     = 0

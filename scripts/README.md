@@ -14,8 +14,8 @@ Every script runs from the repository root and refuses to run anywhere else:
 ```shell
 bash scripts/cloudfront-warm.sh [domain] [protocol]
 bash scripts/dynamodb-moderate.sh [list]
-bash scripts/dynamodb-moderate.sh approve|reject <post> <id>
-bash scripts/dynamodb-moderate.sh reply <post> <id> "<text>" [name]
+bash scripts/dynamodb-moderate.sh approve|reject <article> <id>
+bash scripts/dynamodb-moderate.sh reply <article> <id> "<text>" [name]
 ```
 
 Defaults: `cloudfront-warm.sh` targets `https://jinyu-zhang.com`, and exits 1 unless every page returns 200. `dynamodb-moderate.sh` lists the pending comments; the email for each new comment carries its exact `approve` and `reject` lines. A `reply` approves the comment it answers and publishes the reply as the author, by default "Jin Yu Zhang".

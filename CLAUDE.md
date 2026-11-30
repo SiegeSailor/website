@@ -10,7 +10,7 @@ The repository is one NPM workspace:
 
 - [`/`](./): `package.json` owns the version and the only `package-lock.json`
   - [`source/`](./source/): the sole member workspace — the Next.js application
-    - [`source/articles/`](./source/articles/): the posts, as Markdown read from disk at build time
+    - [`source/articles/`](./source/articles/): the articles, as Markdown read from disk at build time
     - [`source/settings/content.ts`](./source/settings/content.ts): every other word the site renders, as plain typed constants
 
 ## Scopes
@@ -22,14 +22,14 @@ Besides the workspace and standard folders, e.g., `.github/` and `.husky/`, the 
 | [`/`](./)                              | -                | Shared setup, the rules, the skills, and the CI workflows          |
 | [`infrastructure/`](./infrastructure/) | `infrastructure` | The Terraform environment on AWS for the site and its comments API |
 | [`scripts/`](./scripts/)               | `scripts`        | The shell scripts the workflows and the operator call              |
-| [`source/`](./source/)                 | `website`        | The Next.js application, its posts, and its copy                   |
+| [`source/`](./source/)                 | `website`        | The Next.js application, its articles, and its copy                |
 
 > [!note]
 > Read a scope's `CLAUDE.md` before editing anything inside it. A change that spans scopes takes no `<scope>`, the way a change to the root takes none.
 
 ## Profile Facts Live Elsewhere
 
-The résumé, the GitHub profile README, and the facts behind them live in [`SiegeSailor/SiegeSailor`](https://github.com/SiegeSailor/SiegeSailor), not here. This repository holds only what the website renders, and it renders constants — there is no content loader, no `consumers:` tagging, and nothing fetched at build time but the posts.
+The résumé, the GitHub profile README, and the facts behind them live in [`SiegeSailor/SiegeSailor`](https://github.com/SiegeSailor/SiegeSailor), not here. This repository holds only what the website renders, and it renders constants — there is no content loader, no `consumers:` tagging, and nothing fetched at build time but the articles.
 
 When profile facts change there, bring them across with SiegeSailor's [`update-website`](https://github.com/SiegeSailor/SiegeSailor/blob/main/.claude/skills/update-website/SKILL.md) skill, run from that repository, rather than editing `settings/content.ts` from memory.
 

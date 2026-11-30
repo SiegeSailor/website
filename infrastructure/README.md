@@ -25,7 +25,7 @@ Caching is split by path: HTML and documents use a short-TTL policy (300s defaul
 
 ## How a Comment Is Served
 
-`/api/*` is its own cache behavior, without the routing function, in front of an API Gateway HTTP API and 1 Lambda function. CloudFront adds a secret `X-Origin-Verify` header that the function requires, so the public `execute-api` URL is refused on its own, and it forwards `CloudFront-Viewer-Address` so the function sees the reader rather than the edge. A `GET` returns a post's approved comments and is cached for 60s per `post`; a `POST` is validated, stored as pending in DynamoDB with the address only as a keyed hash, and emailed through SNS. Nothing is shown until [`dynamodb-moderate.sh`](../scripts/README.md) approves it.
+`/api/*` is its own cache behavior, without the routing function, in front of an API Gateway HTTP API and 1 Lambda function. CloudFront adds a secret `X-Origin-Verify` header that the function requires, so the public `execute-api` URL is refused on its own, and it forwards `CloudFront-Viewer-Address` so the function sees the reader rather than the edge. A `GET` returns an article's approved comments and is cached for 60s per `post` key; a `POST` is validated, stored as pending in DynamoDB with the address only as a keyed hash, and emailed through SNS. Nothing is shown until [`dynamodb-moderate.sh`](../scripts/README.md) approves it.
 
 The API Gateway stage is throttled to 2 requests per second with a burst of 5, shared by every reader, which caps the cost of a flood rather than stopping one sender.
 

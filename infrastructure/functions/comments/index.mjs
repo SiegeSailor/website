@@ -55,7 +55,9 @@ const toComment = (item) => ({
 
 async function list(post) {
   if (!DATE.test(post ?? ""))
-    return respond(400, { error: "Post must be a YYYY-MM-DD date." });
+    return respond(400, {
+      error: "The post field must be an article YYYY-MM-DD date.",
+    });
 
   const comments = [];
   let ExclusiveStartKey;
@@ -104,7 +106,9 @@ async function create(event) {
   const parentId = input.parentId ?? null;
 
   if (typeof post !== "string" || !DATE.test(post))
-    return respond(400, { error: "Post must be a YYYY-MM-DD date." });
+    return respond(400, {
+      error: "The post field must be an article YYYY-MM-DD date.",
+    });
   if (!name || name.length > LIMIT_NAME)
     return respond(400, { error: `Name must be 1–${LIMIT_NAME} characters.` });
   if (!body || body.length > LIMIT_BODY)

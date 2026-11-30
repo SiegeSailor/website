@@ -4,7 +4,7 @@ import { getSlugByTitle } from "@/helpers/utility";
 
 export type TFacet = "category" | "tech";
 
-// PostList reads these parameters back on the home page.
+// ArticleList reads these parameters back on the home page.
 export function getFilterRoute(facet: TFacet, value: string) {
   return `/?${facet}=${encodeURIComponent(value)}` as Route;
 }
