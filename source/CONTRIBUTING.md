@@ -1,4 +1,4 @@
-# Contributing to source
+# Contributing to Source
 
 Read the [root guide](../CONTRIBUTING.md) first for setup and for where commands run. Check `package.json` for exact dependency versions and use the matching APIs.
 

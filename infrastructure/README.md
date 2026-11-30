@@ -1,4 +1,4 @@
-# infrastructure
+# Infrastructure
 
 One flat Terraform environment — `production` — that serves the static export from S3 through CloudFront on `jinyu-zhang.com`, plus the comments API on the same distribution. There are no modules of our own and no workspaces: every file here describes one part of that single environment.
 

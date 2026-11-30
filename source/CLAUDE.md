@@ -1,4 +1,4 @@
-# CLAUDE.md — source
+# CLAUDE.md — Source
 
 The Next.js application.
 

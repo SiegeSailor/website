@@ -1,4 +1,4 @@
-# source
+# Source
 
 The website itself: a TypeScript, TailwindCSS, and HeroUI application on the Next.js App Router, built as a static export (`output: "export"`) and served from S3 behind CloudFront. It is a deliberately minimal blog — a single-column reading experience with a searchable article list, a compact `/about` page, and clean article pages.
 

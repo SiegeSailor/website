@@ -1,4 +1,4 @@
-# CLAUDE.md — infrastructure
+# CLAUDE.md — Infrastructure
 
 The single flat Terraform environment behind `jinyu-zhang.com`.
 
