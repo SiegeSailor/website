@@ -5,7 +5,7 @@
 // Contact details are deliberately absent. The phone number and postal area
 // belong to the résumé document only and must never reach a public page.
 //
-// Mirrors profile/ at SiegeSailor/vault-secrets@ad09043 (2026-12-01).
+// Mirrors profile/ at SiegeSailor/vault-secrets@d62c8d5 (2026-12-01).
 
 export type TMedia = { key: string; label: string; href: string };
 export type TIdentity = { legal: string; display: string };
