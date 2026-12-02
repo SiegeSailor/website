@@ -29,9 +29,9 @@ Besides the workspace and standard folders, e.g., `.github/` and `.husky/`, the 
 
 ## Profile Facts Live Elsewhere
 
-The résumé, the GitHub profile README, and the facts behind them live in [`SiegeSailor/SiegeSailor`](https://github.com/SiegeSailor/SiegeSailor), not here. This repository holds only what the website renders, and it renders constants — there is no content loader, no `consumers:` tagging, and nothing fetched at build time but the articles.
+The résumé, the GitHub profile README, and the facts behind them live in the private [`SiegeSailor/vault-secrets`](https://github.com/SiegeSailor/vault-secrets), not here. This repository holds only what the website renders, and it renders constants — there is no content loader, no `consumers:` tagging, and nothing fetched at build time but the articles.
 
-When profile facts change there, bring them across with SiegeSailor's [`update-website`](https://github.com/SiegeSailor/SiegeSailor/blob/main/.claude/skills/update-website/SKILL.md) skill, run from that repository, rather than editing `settings/content.ts` from memory.
+When profile facts change there, bring them across with vault-secrets' [`update-website`](https://github.com/SiegeSailor/vault-secrets/blob/main/.claude/skills/update-website/SKILL.md) skill, run from that repository, rather than editing `settings/content.ts` from memory.
 
 ## Universal Rules
 
