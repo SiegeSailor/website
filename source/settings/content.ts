@@ -5,7 +5,7 @@
 // Contact details are deliberately absent. The phone number and postal area
 // belong to the résumé document only and must never reach a public page.
 //
-// Mirrors profile/ at SiegeSailor/SiegeSailor@16ccc07 (2026-11-01).
+// Mirrors profile/ at SiegeSailor/vault-secrets@ad09043 (2026-12-01).
 
 export type TMedia = { key: string; label: string; href: string };
 export type TIdentity = { legal: string; display: string };
@@ -88,7 +88,7 @@ const COMPANY: TCompany = {
 };
 
 const SUMMARY =
-  "Senior software engineer building distributed systems from consumer scale to regulated medical devices. At Shopee, built real-time multiplayer game services sustaining 10,000+ peak RPS and 200,000+ daily players, with scheduled Locust load testing, and let 5 international teams redeploy on GCP without hard-coded configurations. At CooperSurgical, cut RFID data-transition time by 90% with caching and gRPC streaming, designed device observability from Envoy traffic logs and spans to error traces, and led a team of 5.";
+  "Senior software engineer building distributed systems from consumer scale to regulated medical devices. At Shopee, built real-time multiplayer game services sustaining 10,000+ peak RPS and 200,000+ daily players, with scheduled Locust load testing, and let 5 international teams redeploy on GCP without hard-coded configurations. At CooperSurgical, cut RFID data-transition time by 90% with caching and gRPC streaming, designed device provisioning from offline manufacturing lines to clinics (cloud service secrets, TPM-generated key pairs, and Ethernet and SSH port hardening) and device observability from Envoy traffic logs and spans to error traces, and led a team of 5.";
 
 // Planning projects stay hidden until they advance; /about filters on `stage`.
 const PROJECTS: TProject[] = [
@@ -97,7 +97,7 @@ const PROJECTS: TProject[] = [
     stage: "Production",
     href: "https://github.com/SiegeSailor/website",
     description:
-      "This site — a statically exported *Next.js* application served from *AWS S3* behind *CloudFront*, with markdown-driven articles, in-site search, and a single-source résumé build system. Built with *TailwindCSS*, *HeroUI*, the *UnifiedJS* ecosystem, *Mermaid*, and *Zustand*.",
+      "This site — a statically exported *Next.js* application served from *AWS S3* behind *CloudFront*, with markdown-driven articles, in-site search, and profile facts pulled from a personal knowledge base repository. Built with *TailwindCSS*, *HeroUI*, the *UnifiedJS* ecosystem, *Mermaid*, and *Zustand*.",
   },
   {
     title: "Terminal Sigma",
@@ -141,7 +141,8 @@ const TIMELINE = {
   start: "2016-06-01",
   excluded: [
     { label: "Military Service", start: "2017-01-01", end: "2017-06-30" },
-    { label: "Career Gap", start: "2022-06-01", end: "2024-01-31" },
+    { label: "Graduate Study", start: "2022-03-01", end: "2023-04-30" },
+    { label: "Graduate Study", start: "2023-09-01", end: "2023-12-31" },
   ],
 };
 
