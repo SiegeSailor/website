@@ -14,6 +14,7 @@ Half professional, half conversational, with the occasional international softwa
 2. **Create** — write `source/articles/<YYYY-MM-DD>.md`, and copy any images used from `source/input/` to `../public/images/<YYYY-MM-DD>/`, named `Pascal-Case.ext`, for example `Branch-Name-LTS.png`
 3. **Write** — a brief summary before `<!-- description -->` giving the history behind the article and its conclusion; the main content after it
 4. **Verify** — reread against this guide, run `npm run watch`, open `http://localhost:3000/blog/<YYYY-MM-DD>`, and confirm the terminal shows no error logs
+5. **Review** — run the `reviewing-article` skill, which fixes what is clear, and take what it leaves open to the author before setting `status: Ready`
 
 ## Front Matter
 
@@ -24,7 +25,7 @@ Half professional, half conversational, with the occasional international softwa
 
 ## Structure
 
-- `## <heading>` for main sections, never `###`, except that `###` may open the article
+- `## <heading>` for main sections, and `###` only under one or to open the article
 - Headings concise, descriptive, and free of symbols
 - Keep the conclusion brief, or skip it when it adds nothing
 
