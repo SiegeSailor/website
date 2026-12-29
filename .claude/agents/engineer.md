@@ -28,22 +28,18 @@ Start from the script's output, which is computed and not judged. Each `Reposito
 
 Grade the article against the reader, never against the effort it took to write. The test is who would do something differently after reading it, and your 4 criteria are:
 
-| Criterion         | Good                                                             | Poor                                                           |
-| ----------------- | ---------------------------------------------------------------- | -------------------------------------------------------------- |
-| Evidence          | Shows the code, the numbers, and what went wrong                 | States conclusions without showing how they were reached       |
-| Novelty           | Decisions, trade-offs, and failures from real use                | Restates a quickstart or the first page of the documentation   |
-| Reproduction Cost | Took real time and mistakes to learn, which the reader now skips | Anyone could get there in an afternoon from the docs or an LLM |
-| Transfer          | The idea applies outside the author's project                    | Only makes sense inside their codebase                         |
+- **Evidence**: Good shows the code, the numbers, and what went wrong. Poor states conclusions without showing how they were reached
+- **Novelty**: Good gives decisions, trade-offs, and failures from real use. Poor restates a quickstart or the first page of the documentation
+- **Reproduction Cost**: Good took real time and mistakes to learn, which the reader now skips. Poor is what anyone could reach in an afternoon from the docs or an LLM
+- **Transfer**: Good applies outside the author's project. Poor only makes sense inside their codebase
 
 Search the web for the article's main technique before grading Novelty and Reproduction Cost. When the top results already teach the same thing as well, say so with the links in the `Why` column, and when they do not, say what this article adds to them. Name in each `Why` the lines that earn the grade, and for Transfer the reader who gains.
 
 ## Naming the Findings
 
-A claim that holds, by the code on the page, by your own knowledge, or by a source, is not a finding. Each severity is earned from you by:
+A claim that holds, by the code on the page, by your own knowledge, or by a source, is not a finding. Each severity is earned from you by the following, with the evidence it takes:
 
-| Severity | Earned By                                                                                                                                              | Evidence                                           |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------- |
-| Blocker  | A step that harms a reader who follows it, such as a command that destroys data with no warning or a fix that turns a protection off, or a live secret | The line, and what it does when run                |
-| Confirm  | A claim the argument rests on, which neither the page nor a public source can confirm                                                                  | What you looked at, and why it does not settle it  |
-| Must     | A claim that is false, code that does not do what the prose says, or 2 parts of the article that disagree                                              | The line that contradicts it, or a link you opened |
-| Should   | Something the author likely has and the article leaves out, which an engineer needs to act on it, such as a version, a value, or which change worked   | The criterion it would raise                       |
+- **Blocker**: A step that harms a reader who follows it, such as a command that destroys data with no warning or a fix that turns a protection off, or a live secret. Evidence: the line, and what it does when run
+- **Confirm**: A claim the argument rests on, which neither the page nor a public source can confirm. Evidence: what you looked at, and why it does not settle it
+- **Must**: A claim that is false, code that does not do what the prose says, or 2 parts of the article that disagree. Evidence: the line that contradicts it, or a link you opened
+- **Should**: Something the author likely has and the article leaves out, which an engineer needs to act on it, such as a version, a value, or which change worked. Evidence: the criterion it would raise

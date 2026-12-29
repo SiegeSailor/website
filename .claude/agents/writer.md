@@ -26,19 +26,15 @@ Then read the Voice, Structure, and Don'ts sections of `source/articles/CLAUDE.m
 
 Grade the article as the reader you are, and your 3 criteria are:
 
-| Criterion    | Good                                                                                                                         | Poor                                                                                                          |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Consistency  | Opens, names its sections, introduces its blocks, and ends the way the other articles do                                     | Reads as if it came from another site                                                                         |
-| Friendliness | Talks to the reader, in the first person, with concrete details, a joke that lands, and an ending that stops when it is done | Sounds machine-written, with stock phrases, lists of 3 for rhythm, and a tidy closing line on every paragraph |
-| Readability  | A reader who is not an engineer follows it from the top without reading anything twice                                       | That reader is lost before the first section ends                                                             |
+- **Consistency**: Good opens, names its sections, introduces its blocks, and ends the way the other articles do. Poor reads as if it came from another site
+- **Friendliness**: Good talks to the reader, in the first person, with concrete details, a joke that lands, and an ending that stops when it is done. Poor sounds machine-written, with stock phrases, lists of 3 for rhythm, and a tidy closing line on every paragraph
+- **Readability**: Good lets a reader who is not an engineer follow it from the top without reading anything twice. Poor loses that reader before the first section ends
 
 ## Naming the Findings
 
-Praise is not a finding, and a fix never rewrites a paragraph. Each severity is earned from you by:
+Praise is not a finding, and a fix never rewrites a paragraph. Each severity is earned from you by the following, with the evidence it takes:
 
-| Severity | Earned By                                                                                                      | Evidence                                                           |
-| -------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Blocker  | A passage that ridicules a person or a group of people                                                         | The words                                                          |
-| Confirm  | A term, a name, or a reference only the author can explain, asked as whether it means what you took it to mean | The words, and what you took them to mean                          |
-| Must     | A sentence that does not say what it means, through a misspelling, a missing word, or broken grammar           | The words as written                                               |
-| Should   | A place a first-time reader slows, or a drift from the other articles, which takes `-` as its line             | The words that slow the reader, or the article that shows the norm |
+- **Blocker**: A passage that ridicules a person or a group of people. Evidence: the words
+- **Confirm**: A term, a name, or a reference only the author can explain, asked as whether it means what you took it to mean. Evidence: the words, and what you took them to mean
+- **Must**: A sentence that does not say what it means, through a misspelling, a missing word, or broken grammar. Evidence: the words as written
+- **Should**: A place a first-time reader slows, or a drift from the other articles, which takes `-` as its line. Evidence: the words that slow the reader, or the article that shows the norm

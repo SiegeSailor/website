@@ -9,14 +9,10 @@ paths:
 
 # Checking Code Quality
 
-Prettier owns formatting, ESLint owns correctness, and `tsc` owns types:
+Prettier owns formatting, ESLint owns correctness, and `tsc` owns types. CI runs all 3 through the [`verify`](../../.github/actions/verify/action.yml) action, and a Husky `pre-commit` hook runs them on every commit through [`.lintstagedrc.mjs`](../../.lintstagedrc.mjs):
 
-```shell
-npm run format:check         # Prettier, verify only (what CI runs)
-npm run lint                 # ESLint
-npm run typecheck            # tsc --noEmit
-```
+- **ESLint**: Fixes the whole `source` workspace when a script file in it is staged
+- **Prettier**: Formats and re-stages the staged files, Markdown included
+- **`tsc`**: Checks the workspace when a `.ts` or `.tsx` file in it is staged
 
-All 3 run automatically on `git commit` through a Husky `pre-commit` hook that calls [lint-staged](https://github.com/lint-staged/lint-staged) ([`.lintstagedrc.mjs`](../../.lintstagedrc.mjs)): staged files are formatted and autofixed in place and re-staged, `tsc --noEmit` runs when a `.ts` or `.tsx` file is staged, and the commit aborts if anything fails. A failure means fixing the code, never skipping the hook. Set `HUSKY=0` to stop installing it.
-
-Prettier runs from the root and so also covers the Markdown; ESLint stays scoped to `source/`, where its config lives. Terraform and the shell scripts are covered by neither.
+The commit aborts when any of them fails. Fix the code, and never skip the hook. Setting `HUSKY=0` before `npm ci` leaves it uninstalled. ESLint and its config stay in `source/`, while Prettier runs from the root. Neither covers Terraform or the shell scripts.

@@ -1,14 +1,20 @@
 # Contributing to Scripts
 
-Read the [root guide](../CONTRIBUTING.md) first; this covers only what is specific to the shell scripts. They follow the [Shell Style Guide](https://google.github.io/styleguide/shellguide.html), and nothing lints them, so the shape below and the constraints in [`CLAUDE.md`](./CLAUDE.md) are the whole convention.
+Read the [root guide](../CONTRIBUTING.md) first, then [`CLAUDE.md`](./CLAUDE.md), which states the naming, the shape, and the constraints every script follows.
 
-## The Shape of a Script
+## Adding a Script
+
+Add a script only when the work needs a shell, such as process supervision, `curl` fan-out, or a system binary that a workflow and a laptop call the same way. Anything the application can do itself belongs in [`source/`](../source/).
+
+1. Copy the skeleton below to `scripts/<technology>-<action>.sh`
+2. Describe it in [`README.md`](./README.md) when a person runs it, or wire it into the root [`package.json`](../package.json) when an NPM script calls it
+3. [Check it](#checking-a-change)
 
 ```bash
 #!/bin/bash
 #
 # One or two sentences on what this does, and any constraint the code cannot
-# show — why a flag is set, what breaks without it.
+# show, such as why a flag is set and what breaks without it.
 
 set -o errexit
 
@@ -20,53 +26,37 @@ readonly NONE="\033[0m"
 #######################################
 # Main function.
 # Arguments:
-#   $1 - What it is (default: the default)
+#   $1 - What it is (default: a-default)
 # Outputs:
 #   What the caller gets
 #######################################
 main() {
-  if [ ! -f "package.json" ]; then
+  # Only the root has a lockfile; source/ has a package.json of its own.
+  if [ ! -f "package-lock.json" ]; then
     echo -e "${YELLOW}[ERROR] This script must be run from the root directory${NONE}" >&2
     exit 1
   fi
 
   local -r target="${1:-a-default}"
 
-  echo -e "${GREEN}[INFO] Starting${NONE}"
-  echo -e "${BLUE}[DONE] Finished${NONE}"
+  echo -e "${GREEN}[INFO] Starting ${target}${NONE}"
+  echo -e "${BLUE}[DONE] Finished ${target}${NONE}"
 }
 
 main "$@"
 ```
 
-- **Declare with `readonly` and `local -r`**: Wherever the value does not change, and quote every expansion
-- **Give Every Function the Block Comment**: With `Globals`, `Arguments`, `Outputs`, and `Returns` sections where they apply, and a file header saying what the script does and which constraint the code cannot show
-- **Log with the Color Constants**: Use the `[INFO]`, `[WARNING]`, `[ERROR]`, and `[DONE]` prefixes, and send errors and warnings to stderr
-- **One Job per Script**: Driven by a `main` that takes positional arguments with `"${1:-default}"` defaults and ends with `main "$@"`
-- **Set `-o errexit` at the Top**: And `set -o monitor` only where the script supervises long-lived children
-- **Take No New Dependencies**: Beyond `bash`, `curl`, `git`, and the tool the script exists to drive
+## Renaming or Removing a Script
 
-> [!important]
-> [`CLAUDE.md`](./CLAUDE.md) states the 2 rules a script may never break — guard the working directory first, and never prompt — and the constraints each individual script carries.
-
-## Adding a Script
-
-Add one only when the work needs a shell — process supervision, `curl` fan-out, or a system binary a workflow and a laptop should invoke the same way. Anything the application itself can do belongs in [`source/`](../source/), which is already in the build graph.
-
-Name it `<technology>-<action>.sh` — the tool it drives, then what it does to it, as in `cloudfront-warm.sh`. 2 rules follow from that order:
-
-- **Leave `-<action>` Off When the Tool Has Only One Action**: A linter that only lints would stutter as `<tool>-lint.sh` — an action earns its place when the same tool could take another, the way CloudFront also invalidates
-- **Never Lead with the Action**: `warm-up-cloudfront-cache.sh` sorts away from its siblings and hides how many scripts already drive the same tool
-
-A new script that a developer runs must appear in [`README.md`](./README.md); one an NPM script calls must also be wired into the root `package.json`. Renaming or removing one means tracing every caller first — the root `package.json`, [`release.config.mjs`](../release.config.mjs), [`.github/workflows/`](../.github/workflows/), and the documents that link it. Being documented is not being used: delete a script nothing calls.
+Trace every caller first: the root [`package.json`](../package.json), [`release.config.mjs`](../release.config.mjs), [`.github/workflows/`](../.github/workflows/), the [comments function](../infrastructure/functions/comments/index.mjs), whose emails carry `dynamodb-moderate.sh` commands, and the documents that link it. Delete a script nothing calls and nobody runs.
 
 ## Checking a Change
 
-There is no test suite. Run the script from the root, then run it from a subdirectory to confirm the guard fires:
+There is no test suite. Run the script from the root, then from a subdirectory to confirm the guard fires:
 
 ```shell
-bash scripts/cloudfront-warm.sh
-(cd source && bash ../scripts/cloudfront-warm.sh)  # must fail with [ERROR]
+bash scripts/<script>.sh
+(cd source && bash ../scripts/<script>.sh)  # must fail with [ERROR]
 ```
 
-A script that supervises child processes is worth stress-testing after an edit: enable job control (`set -o monitor`) so each child leads its own process group, then confirm one Ctrl-C leaves no orphan behind.
+When a script supervises child processes, also confirm that 1 Ctrl-C leaves none of them behind.

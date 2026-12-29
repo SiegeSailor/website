@@ -6,20 +6,16 @@ paths:
 
 # Writing a Workflow
 
-One workflow does one task — a single job with a single outcome. When a second outcome appears, such as a deploy that also pushes a README, it becomes a second file.
+1 workflow does 1 task, as a single job with a single outcome. A second outcome, such as a deploy that also pushes a README, becomes a second file. The workflows live in [`.github/workflows/`](../../.github/workflows/):
 
-| Workflow                                                       | Trigger                   | Task                                                      |
-| -------------------------------------------------------------- | ------------------------- | --------------------------------------------------------- |
-| [`main-deploy.yml`](../../.github/workflows/main-deploy.yml)   | Push to `main`, or manual | Build, apply Terraform, sync to S3, invalidate CloudFront |
-| [`main-release.yml`](../../.github/workflows/main-release.yml) | Push to `main`, or manual | Run Semantic Release                                      |
-| [`push-verify.yml`](../../.github/workflows/push-verify.yml)   | Every push outside `main` | Format, lint, and typecheck                               |
+- [`main-deploy.yml`](../../.github/workflows/main-deploy.yml): Builds, applies Terraform, syncs to S3, and invalidates CloudFront, on a push to `main` that touches `source/`, `infrastructure/`, or the lockfile, or by hand
+- [`main-release.yml`](../../.github/workflows/main-release.yml): Runs Semantic Release, on every push to `main` or by hand
+- [`push-verify.yml`](../../.github/workflows/push-verify.yml): Checks format, lint, and types, on a push to any branch that touches `source/`, the lockfile, or a shared action
 
-The `production` environment carries the credentials both `main` deployments need:
+> [!important]
+> Documents under `source/` and `infrastructure/` match the filter of `main-deploy.yml` too, so pushing a change to one deploys production.
 
-- **Secrets**: `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`
-- **Variables**: `AWS_REGION`
-
-Renaming a workflow breaks the table above and the badges in [`README.md`](../../README.md); update both in the same commit. Confirm the file parses before finishing:
+Renaming a workflow breaks the list above and the badges in [`README.md`](../../README.md), so update both in the same commit. Confirm the file parses before finishing:
 
 ```shell
 node -e "console.log(require('js-yaml').load(require('fs').readFileSync('.github/workflows/<file>.yml','utf8')).name)"
@@ -27,45 +23,41 @@ node -e "console.log(require('js-yaml').load(require('fs').readFileSync('.github
 
 ## Naming
 
-A run is identifiable from its title alone, with no trailing period on any field:
+A run is identifiable from its title alone, and no field ends with a period:
 
-| Field       | Format                                  | Example                                |
-| ----------- | --------------------------------------- | -------------------------------------- |
-| Filename    | `<branch\|trigger>-<context>.yml`       | `main-deploy.yml`                      |
-| `name`      | `<branch\|trigger>: <detailed context>` | `main: Deploy AWS static website`      |
-| `run-name`  | `<name>` plus what identifies the run   | `main: Deploy <ref>@<sha> by @<actor>` |
-| Job `name`  | Title Case, what the job produces       | `Build and Deploy`                     |
-| Step `name` | Sentence case, imperative               | `Install dependencies`                 |
+| Field       | Format                                | Example                                |
+| ----------- | ------------------------------------- | -------------------------------------- |
+| Filename    | `<branch\|trigger>-<context>.yml`     | `main-deploy.yml`                      |
+| Job `name`  | Title Case, what the job produces     | `Build and Deploy`                     |
+| `name`      | `<branch\|trigger>: <context>`        | `main: Deploy`                         |
+| `run-name`  | `<name>` plus what identifies the run | `main: Deploy <ref>@<sha> by @<actor>` |
+| Step `name` | Sentence case, imperative             | `Install dependencies`                 |
 
-A `run-name` is fixed before the first step runs and can only read `github`, `inputs`, and `vars` — never a value the run computes. Anything resolved mid-run, such as a released version or a bucket name, goes to `$GITHUB_STEP_SUMMARY` instead, which is what `main-release.yml` does.
+A `run-name` is fixed before the first step runs, so it reads only `github`, `inputs`, and `vars`. Write a value the run computes, such as a released version, to `$GITHUB_STEP_SUMMARY` instead.
 
 ## Shared Steps
 
-Every workflow opens the same way, and 2 of them run the same gates — `push-verify.yml` and `main-deploy.yml`, because nothing else guarantees the gates run at all: there is no branch protection and no pull request, so the deploy is the only check on what actually ships. Those steps live once, in [`.github/actions/`](../../.github/actions/), as composite actions:
+The steps workflows share live once, in [`.github/actions/`](../../.github/actions/), as composite actions. A composite action runs inside the calling job, so it costs no second runner and no second `npm ci`, which a reusable `workflow_call` would:
 
-| Action                                                                | Does                                              | Used By     |
-| --------------------------------------------------------------------- | ------------------------------------------------- | ----------- |
-| [`setup-workspace`](../../.github/actions/setup-workspace/action.yml) | `actions/setup-node` from `.nvmrc`, then `npm ci` | All 3       |
-| [`verify`](../../.github/actions/verify/action.yml)                   | `format:check`, `lint`, and `typecheck`           | The 2 gates |
+- [`setup-workspace`](../../.github/actions/setup-workspace/action.yml): Sets up Node.js from `.nvmrc` and runs `npm ci`, in all 3 workflows
+- [`verify`](../../.github/actions/verify/action.yml): Runs `format:check`, `lint`, and `typecheck`, in `push-verify.yml` and `main-deploy.yml`
 
-So a workflow reads `Checkout` → `Setup workspace` → its own work, with `Verify code quality and types` between them where the gates apply.
+`main-deploy.yml` repeats the checks because there is no branch protection and no pull request, so nothing else stops a broken push to `main` from shipping. Know these before editing an action:
 
-A composite action runs inside the calling job, so none of these costs a second runner or a second `npm ci` — which a reusable `workflow_call` would. 3 consequences are worth knowing before editing one:
+- **`checkout` Stays in the Workflow**: The runner reads `action.yml` from the checked-out repository, so a local action cannot run before it
+- **Local Actions Are Pathed from the Root**: Even when 1 is nested in another action's folder
+- **Names Read `<action>-<technology>`**: As GitHub's own do, e.g., `setup-node`, unlike the `<technology>-<action>` of the [shell scripts](../../scripts/CLAUDE.md)
+- **`run` Steps Need `shell: bash`**: A composite action has no default shell
+- **`verify` Installs Nothing**: `setup-workspace` owns `node_modules`, so removing or reordering the checks cannot break a later step
 
-- **`Checkout` Can Never Move into an Action**: The runner reads `action.yml` out of the checked-out repository, so a local action cannot run before it
-- **Every `run` Step inside an Action Needs Its Own `shell: bash`**: A nested local action is pathed from the repository root rather than from the action's folder
-- **`verify` Installs Nothing, on Purpose**: `setup-workspace` owns the `node_modules` the deploy's own build needs, so removing or reordering the gates cannot break a later step
-
-Actions are named the way GitHub's own are, `<action>-<technology>` (`setup-workspace`, like `setup-node`), not the `<technology>-<action>` the [shell scripts](../../scripts/CONTRIBUTING.md) use.
-
-## What Every Workflow Carries
+## Required Parts
 
 A new workflow is not done until it has each of these:
 
-- The schema comment on line 1: `# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json`
-- A `paths:` filter that includes the workflow's own file, so a change to it is exercised, plus `.github/actions/**` on `push-verify.yml`, the one workflow that exists to exercise the shared actions — the `main:` workflows deliberately omit it, because a CI-only change must not deploy production
-- A `concurrency.group` named after the workflow, with `cancel-in-progress: true` only where a superseded run is worthless and never on a deploy or a release
-- The narrowest `permissions` the job needs, which is `contents: read` unless it writes
-- `environment: production` whenever it reads a production secret
-- `Setup workspace` directly after `Checkout`, never its own `actions/setup-node`, because that action owns the inputs and so no workflow pins a Node.js version
-- Actions pinned to a major (`actions/checkout@v7`), tools to an exact version (`terraform_version: 1.14.1`)
+- **Concurrency**: A `concurrency.group` named after the workflow, with `cancel-in-progress: true` only where a superseded run is worthless, and never on a deploy or a release
+- **Environment**: `environment: production` when it reads `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, or the `AWS_REGION` variable, as only `main-deploy.yml` does
+- **Paths**: A `paths:` filter that includes the workflow's own file, except on `main-release.yml`, where any push may release. Only `push-verify.yml` lists `.github/actions/**`, because a CI-only change must not deploy production
+- **Permissions**: The narrowest the job needs, which is `contents: read` unless it writes
+- **Pins**: Actions to a major, e.g., `actions/checkout@v7`, and tools to an exact version, e.g., `terraform_version: 1.14.1`
+- **Schema**: `# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json` on line 1
+- **Setup**: `Setup workspace` directly after `Checkout`, never its own `actions/setup-node`

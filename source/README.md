@@ -1,51 +1,45 @@
 # Source
 
-The website itself: a TypeScript, TailwindCSS, and HeroUI application on the Next.js App Router, built as a static export (`output: "export"`) and served from S3 behind CloudFront. It is a deliberately minimal blog — a single-column reading experience with a searchable article list, a compact `/about` page, and clean article pages.
-
-Site copy lives in [`settings/content.ts`](./settings/content.ts) as plain typed constants; the articles live in [`articles/`](./articles/) as Markdown read from disk at build time.
+The website itself, a TypeScript, Tailwind CSS, and HeroUI application on the Next.js App Router. It is a deliberately minimal blog with a searchable article list, a compact `/about` page, and clean article pages.
 
 ## Structure
 
-Folders and files are kebab-case, except `components/*`, which are PascalCase.
+Each folder in `source/` holds 1 kind of thing:
 
-| Folder                         | Holds                                                                                                                   |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| [`app/`](./app/)               | App Router routes, plus `manifest.ts`, `robots.ts`, `sitemap.ts`, and the error and loading boundaries                  |
-| [`components/`](./components/) | Small, focused components                                                                                               |
-| [`helpers/`](./helpers/)       | Shared functions: `server/*` server-only, `client/*` client-only, `*` shared                                            |
-| [`public/`](./public/)         | Static assets; article images in `public/images/<YYYY-MM-DD>/` named `Pascal-Case.ext`                                  |
-| [`settings/`](./settings/)     | `constant.ts` (constants and route paths), `content.ts` (site copy), `heads.ts` (metadata, viewport, fonts), `icons.ts` |
-| [`stores/`](./stores/)         | Zustand stores: `article` (article list, seeded by `Entry`) and `chart` (theme colors for Mermaid)                      |
-| [`styles/`](./styles/)         | Global CSS, the HeroUI theme plugin, and the Markdown and code-block styling                                            |
+- [`app/`](./app/): The routes, plus `manifest.ts`, `robots.ts`, `sitemap.ts`, and the error and loading boundaries
+- [`articles/`](./articles/): The articles, as Markdown read from disk at build time
+- [`components/`](./components/): Small, focused components
+- [`helpers/`](./helpers/): Shared functions, with `server/` for the server only and `client/` for the browser only
+- [`public/`](./public/): Static assets, with an article's images in `public/images/<YYYY-MM-DD>/`
+- [`settings/`](./settings/): Constants and route paths, site copy, metadata and fonts, and icons
+- [`stores/`](./stores/): The Zustand stores, `article` for the article list and `chart` for the diagram colors
+- [`styles/`](./styles/): Global CSS and the HeroUI theme
 
 ## Routes
 
-| Route                | Source                             | Renders                                                                                           |
-| -------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `/`                  | `app/page.tsx`                     | A short intro plus `ArticleList`, filtered by text, category, and technology, and grouped by year |
-| `/about`             | `app/(child)/about/page.tsx`       | The profile, composed from `getAbout()`                                                           |
-| `/blog/<YYYY-MM-DD>` | `app/(child)/blog/[date]/page.tsx` | One article, with its sections, previous and next links, and comments                             |
-| `/feed.xml`          | `app/feed.xml/route.ts`            | A static RSS feed (`export const dynamic = "force-static"`)                                       |
+Every route is exported as a static file:
 
-`ArticleList` keeps its filters in the URL — `/?q=release&category=DevOps&tech=GitLab,NPM` — so an article's category and technology links open it pre-filtered. A category or technology typed as a whole phrase selects its chip.
-
-`layout.tsx` wraps every page in the narrow column with the header and footer; `(child)/layout.tsx` is a thin wrapper for the sub-pages.
+- `/`: An intro and the article list, grouped by year. Its filters live in the URL, e.g., `/?q=release&category=DevOps&tech=GitLab,NPM`, so a link can open it pre-filtered
+- `/about`: The profile
+- `/blog/<YYYY-MM-DD>`: 1 article, with its sections, its neighbors, and its comments
+- `/feed.xml`: The RSS feed
 
 ## Components
 
-The site chrome is `Header`, `Footer`, and `ArticleList`. Article content is rendered by `Markdown`, which composes `Heading`, `Link`, `Code` (inline), `Callout`, `Mermaid`, `ModalImage`, and `ButtonCopy`. `ZoomPanModal` is the shared enlarge, pan, and zoom dialog behind both `ModalImage` and `Mermaid`. `Provider` sets up HeroUI and the theme; `Entry` seeds the article store on load.
+`Provider` sets up HeroUI and the theme, `Entry` loads the article list into its store, and `Header` and `Footer` wrap every page. An article page is built from these:
 
-An article page adds `TableOfContents`, every heading indented by its depth plus a final "Comments" link, in the right gutter on wide screens and a disclosure on narrow ones; `MoreArticles`, a search box that hands its query to `/?q=` plus up to 5 articles from the same category, in the left gutter on wide screens and under the previous and next links on narrow ones; and `Comments`, which calls `/api/comments` from the browser. A comment is GitHub Markdown, rendered through `remark-html`, whose default sanitizing drops raw HTML, event handlers, and `javascript:` links, and the form previews it before posting. The section keeps one height until a reader expands it, so loading comments never shifts the page. That API is not part of the export: it lives in [`../infrastructure/`](../infrastructure/README.md).
+- **`Comments`**: Calls `/api/comments` from the browser, which [`infrastructure/`](../infrastructure/README.md#how-a-comment-is-served) serves outside the export. A comment is GitHub Markdown, sanitized by `remark-html`, so raw HTML and `javascript:` links are dropped
+- **`Markdown`**: Renders the article with `Callout`, `Code`, `Heading`, `Link`, `Mermaid`, and `ModalImage`. Images and diagrams enlarge in `ZoomPanModal`
+- **`MoreArticles`**: Links up to 5 articles from the same category, beside the article on wide screens and below it on narrow ones
+- **`TableOfContents`**: Lists the headings and the comments, beside the article on wide screens and in a disclosure on narrow ones
 
-## Configuration Worth Knowing
+## Configuration
 
-[`next.config.mjs`](./next.config.mjs) makes 4 decisions the rest of the code depends on:
+The rest of the code depends on these choices in [`next.config.mjs`](./next.config.mjs):
 
-| Decision                                         | Consequence                                                                                   |
-| ------------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| Development proxies `/api/*` to the live site    | `npm run watch` loads real comments, and a comment posted locally is real and pending         |
-| SVGs import as React components through SVGR     | A `?url` suffix gives a plain URL instead                                                     |
-| The export lands in `export/` rather than `out/` | Every deploy syncs `source/export/`                                                           |
-| `typedRoutes` type-checks route paths            | Paths stay in code, where a typo is a type error, while route _titles_ come from `content.ts` |
+- **Development Proxies `/api/*` to the Live Site**: `npm run watch` shows real comments, and a comment posted locally is real and waits for moderation
+- **SVGs Import as React Components**: Add `?url` to the import for a plain URL instead
+- **The Export Lands in `export/`**: Not in Next.js's default `out/`, and every deploy syncs it
+- **`typedRoutes` Checks Paths**: A link to a route that does not exist is a type error
 
-See [`CONTRIBUTING.md`](./CONTRIBUTING.md) to work on it and [`CLAUDE.md`](./CLAUDE.md) for the constraints.
+See [`CONTRIBUTING.md`](./CONTRIBUTING.md) to work on it.

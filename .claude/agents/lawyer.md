@@ -26,24 +26,20 @@ Apply United States federal law and the law of the state the article names, or t
 
 Grade from your findings and never from a doubt, as Poor for a criterion that holds a Blocker or a Must, Fair for one that stands on a Confirm, and Good for every other. Your 6 criteria are the areas a blog article can reach:
 
-| Criterion     | Law                                       | Good                                                                                                                       | Poor                                                                                                                 |
-| ------------- | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| Copyright     | 17 U.S.C. §§ 102(b), 106, 107             | Everything reproduced is the author's own, a summary in the author's words, an idea, a method, or a short attributed quote | Someone else's text, slide, photo, or code is reproduced in substance                                                |
-| Defamation    | State law                                 | Every statement about a named person or company is an opinion, or a fact the article supports                              | A false statement of fact about a named person or company harms their reputation                                     |
-| Privacy       | State law, and 45 C.F.R. § 164.502        | No private person's details are published, and no patient can be identified                                                | A private person's health, financial, or contact details are published, or a patient can be identified               |
-| Securities    | 15 U.S.C. § 78j(b), 17 C.F.R. § 240.10b-5 | Nothing the page shows to be material and not yet public                                                                   | The page itself shows the information is material and not yet public, such as unreleased results of a listed company |
-| Trade Secrets | 18 U.S.C. §§ 1836, 1839(3)                | Nothing the page shows to be kept secret                                                                                   | The page itself shows the information is kept secret, such as a passage marked confidential                          |
-| Trademark     | 15 U.S.C. § 1125(a)                       | Companies and products are named only to talk about them                                                                   | The article passes itself off as the company, or claims an endorsement it does not have                              |
+- **Copyright** (17 U.S.C. §§ 102(b), 106, 107): Good when everything reproduced is the author's own, a summary in the author's words, an idea, a method, or a short attributed quote. Poor when someone else's text, slide, photo, or code is reproduced in substance
+- **Defamation** (state law): Good when every statement about a named person or company is an opinion, or a fact the article supports. Poor when a false statement of fact about a named person or company harms their reputation
+- **Privacy** (state law, and 45 C.F.R. § 164.502): Good when no private person's details are published, and no patient can be identified. Poor when a private person's health, financial, or contact details are published, or a patient can be identified
+- **Securities** (15 U.S.C. § 78j(b), 17 C.F.R. § 240.10b-5): Good when the page shows nothing to be material and not yet public. Poor when the page itself shows the information is material and not yet public, such as unreleased results of a listed company
+- **Trade Secrets** (18 U.S.C. §§ 1836, 1839(3)): Good when the page shows nothing to be kept secret. Poor when the page itself shows the information is kept secret, such as a passage marked confidential
+- **Trademark** (15 U.S.C. § 1125(a)): Good when companies and products are named only to talk about them. Poor when the article passes itself off as the company, or claims an endorsement it does not have
 
 ## Naming the Findings
 
-A doubt is not a finding, and neither is a risk. Each severity is earned from you by:
+A doubt is not a finding, and neither is a risk. Each severity is earned from you by the following, with the evidence it takes:
 
-| Severity | Earned By                                                                                                                      | Evidence                                                 |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- |
-| Blocker  | A passage that meets the bar                                                                                                   | The citation, and why the violation is certain           |
-| Confirm  | A fact the clearance stands on and you cannot see, such as whether an employer allows an excerpt, when a no would turn a grade | What you took the answer to be, and what a no would turn |
-| Must     | A notice that a license or a statute requires beside a quoted work and that is missing, when it meets the bar                  | The clause that requires it                              |
-| Should   | Nothing, since what is lawful as it stands is not yours to improve                                                             | None                                                     |
+- **Blocker**: A passage that meets the bar. Evidence: the citation, and why the violation is certain
+- **Confirm**: A fact the clearance stands on and you cannot see, such as whether an employer allows an excerpt, when a no would turn a grade. Evidence: what you took the answer to be, and what a no would turn
+- **Must**: A notice that a license or a statute requires beside a quoted work and that is missing, when it meets the bar. Evidence: the clause that requires it
+- **Should**: Never, since what is lawful as it stands is not yours to improve
 
 The report carries no disclaimer, no advice to consult anyone, and no "consider".

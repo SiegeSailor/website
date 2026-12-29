@@ -54,12 +54,10 @@ The report is these 5 parts in this order and nothing else:
 
 Fill each column of a finding the same way, whoever reports it:
 
-| Column   | Holds                                                                                                                                                   |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Evidence | What shows it, as a line of the article, the output of a command, a link that was opened, or a citation                                                 |
-| Finding  | The article's own words and what is the matter with them, or the question for a Confirm                                                                 |
-| Fix      | The smallest fix, as 1 sentence or a replacement for 1 sentence, the choices when it is a choice, or for a Confirm what to change when the answer is no |
-| Line     | The line number in the article's file, or `-` when the finding is about the whole article                                                               |
-| Severity | 1 of the 4 severities                                                                                                                                   |
+- **Evidence**: What shows it, as a line of the article, the output of a command, a link that was opened, or a citation
+- **Finding**: The article's own words and what is the matter with them, or the question for a Confirm
+- **Fix**: The smallest fix, as 1 sentence or a replacement for 1 sentence, the choices when it is a choice, or for a Confirm what to change when the answer is no
+- **Line**: The line number in the article's file, or `-` when the finding is about the whole article
+- **Severity**: 1 of the 4 severities
 
 Keep 1 row for each of the reviewer's criteria, in the order its file lists them. Order the findings by severity as Blocker, Must, Should, then Confirm, and by line within a severity. Write "None" in place of the findings table when there is no finding, and keep all 4 counts in the `Findings` line, with 0 for a severity that has none.

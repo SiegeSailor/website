@@ -8,12 +8,10 @@ argument-hint: "[YYYY-MM-DD]"
 
 An article is reviewed by 1 script and 3 reviewers, each owning 1 question and staying out of the others, so a legal doubt never passes for a blocker and a style note never buries a wrong fact. The review fixes a finding that has 1 right fix, leaves every other finding to the author, and reports each under the reviewer it came from:
 
-| Reviewer   | Owns                                                                                                                                                                              | Defined In                                               |
-| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| `engineer` | Whether the technical content is right, and whether an engineer gains from reading it                                                                                             | [`../../agents/engineer.md`](../../agents/engineer.md)   |
-| `lawyer`   | What a law it can cite forbids publishing, and nothing it is unsure of                                                                                                            | [`../../agents/lawyer.md`](../../agents/lawyer.md)       |
-| Script     | The rules of [the writing guide](../../../source/articles/CLAUDE.md) a regular expression can decide, and the facts, notices, names, and excerpts of the repositories it is given | [`scripts/check-article.mjs`](scripts/check-article.mjs) |
-| `writer`   | Whether a reader who is not an engineer can follow it, and whether it sounds like the site                                                                                        | [`../../agents/writer.md`](../../agents/writer.md)       |
+- **`engineer`** ([`../../agents/engineer.md`](../../agents/engineer.md)): Whether the technical content is right, and whether an engineer gains from reading it
+- **`lawyer`** ([`../../agents/lawyer.md`](../../agents/lawyer.md)): What a law it can cite forbids publishing, and nothing it is unsure of
+- **Script** ([`scripts/check-article.mjs`](scripts/check-article.mjs)): The rules of [the writing guide](../../../source/articles/CLAUDE.md) a regular expression can decide, and the facts, notices, names, and excerpts of the repositories it is given
+- **`writer`** ([`../../agents/writer.md`](../../agents/writer.md)): Whether a reader who is not an engineer can follow it, and whether it sounds like the site
 
 The 3 reviewers report in exactly the same terms, which [`report.md`](report.md) defines: 3 grades for a criterion, 4 severities for a finding, 1 way to count a rank, and 1 shape for the report. The script and the general rules take their severities from it too, so every finding in the review is a Blocker, a Must, a Should, or a Confirm.
 
@@ -35,30 +33,26 @@ Follow the steps in order, since each reviewer is handed what the step before it
 6. Fix [what is clear](#fixing-what-is-clear), then run step 3 again without launching the reviewers again
 7. Read [`report.md`](report.md), then write [the report](#writing-the-report)
 
-When a reviewer is not among the agent types, which happens in a session older than its file, launch a general-purpose agent told to read the file in the table above and act as it.
+When a reviewer is not among the agent types, which happens in a session older than its file, launch a general-purpose agent told to read its file in the list above and act as it.
 
 ## Checking the General Rules
 
 These belong to no reviewer, because each needs the article and something outside it:
 
-| Rule                        | Check                                                                                                                                                                                                                                                                                                                                     |
-| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Images Show Only the Text   | Open every image, and fail one that shows another person's face, a readable code or credential, or a screen the article does not cover                                                                                                                                                                                                    |
-| Links Open                  | Open every external link once, and fail one that is dead or lands on something other than what its text says                                                                                                                                                                                                                              |
-| Names Are Their Owner's     | Compare each person's name and title and each company's name with how their own site or the event's agenda spells it                                                                                                                                                                                                                      |
-| Prettier Passes             | The check in step 3 reports nothing                                                                                                                                                                                                                                                                                                       |
-| Private Work Is Generalized | The script reports no `private-name`, which covers the name of every repository from step 2 and of its groups. Search the article and its images yourself for every product and host those repositories name, and fail one that appears. An article that describes such work opens with a callout saying its names are marked or replaced |
+- **Images Show Only the Text**: Open every image, and fail one that shows another person's face, a readable code or credential, or a screen the article does not cover
+- **Links Open**: Open every external link once, and fail one that is dead or lands on something other than what its text says
+- **Names Are Their Owner's**: Compare each person's name and title and each company's name with how their own site or the event's agenda spells it
+- **Prettier Passes**: The check in step 3 reports nothing
+- **Private Work Is Generalized**: The script reports no `private-name`, which covers the name of every repository from step 2 and of its groups. Search the article and its images yourself for every product and host those repositories name, and fail one that appears. An article that describes such work opens with a callout saying its names are marked or replaced
 
 ## Fixing What Is Clear
 
 A finding is clear when it has 1 right fix that changes nothing the author decided. Fix it in the article, and leave every other finding as it is, by its severity:
 
-| Severity | Fix When                                                                                                              | Leave to the Author When                                                              |
-| -------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| Blocker  | Never                                                                                                                 | Always                                                                                |
-| Confirm  | Never                                                                                                                 | Always                                                                                |
-| Must     | Its evidence gives the 1 right value, such as a count the repository contradicts, or the form the writing guide names | The fix is a choice, removes an image or a passage, or changes what a code block does |
-| Should   | Its fix is 1 sentence and keeps the meaning                                                                           | The fix needs a fact only the author has, or is a choice                              |
+- **Blocker**: Never fixed, always left to the author
+- **Confirm**: Never fixed, always left to the author
+- **Must**: Fix when its evidence gives the 1 right value, such as a count the repository contradicts, or the form the writing guide names. Leave it when the fix is a choice, removes an image or a passage, or changes what a code block does
+- **Should**: Fix when 1 sentence does it and keeps the meaning. Leave it when the fix needs a fact only the author has, or is a choice
 
 A finding of the `lawyer` is never fixed, whatever its severity. A general rule that fails has 1 right fix in these cases: a code in an image is marked off, with the original kept outside `source/public/`, a moved link takes its owner's new address, a name takes its owner's spelling, a title nobody can confirm is left out, and a private name takes a general term.
 
@@ -109,18 +103,16 @@ Copy the criteria of each of the 3 reviewers as reported, and leave that table o
 
 ## Avoiding Common Mistakes
 
-Each of these turns 4 independent reviews into 1 opinion:
+Each of these turns 4 independent reviews into 1 opinion, and what to do instead follows it:
 
-| Mistake                                              | Instead                                                                |
-| ---------------------------------------------------- | ---------------------------------------------------------------------- |
-| Averaging 2 reviewers who disagree                   | Report both, each under its own name                                   |
-| Fixing a finding whose fix is a choice               | It stays Open, with the choices in its row                             |
-| Fixing without saying so                             | Every fix is a row marked Fixed, with what the article says now        |
-| Moving a Confirm up to a Must or a Blocker           | It stays a question for the author, however serious it sounds          |
-| Moving a finding to another source's section         | It stays under the reviewer that reported it, in that reviewer's words |
-| Renaming a severity or a grade in the report         | The 4 severities and the 3 grades of `report.md` are the only ones     |
-| Repeating a rule of the script in a reviewer's words | The script owns it, and reports it once                                |
-| Telling a reviewer what you expect it to find        | Hand over the path, the script's output, and the repository paths only |
+- **Averaging 2 reviewers who disagree**: Report both, each under its own name
+- **Fixing a finding whose fix is a choice**: It stays Open, with the choices in its row
+- **Fixing without saying so**: Every fix is a row marked Fixed, with what the article says now
+- **Moving a Confirm up to a Must or a Blocker**: It stays a question for the author, however serious it sounds
+- **Moving a finding to another source's section**: It stays under the reviewer that reported it, in that reviewer's words
+- **Renaming a severity or a grade in the report**: The 4 severities and the 3 grades of `report.md` are the only ones
+- **Repeating a rule of the script in a reviewer's words**: The script owns it, and reports it once
+- **Telling a reviewer what you expect it to find**: Hand over the path, the script's output, and the repository paths only
 
 After changing the script, run its test:
 

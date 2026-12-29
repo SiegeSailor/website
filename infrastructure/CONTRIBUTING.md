@@ -1,22 +1,22 @@
 # Contributing to Infrastructure
 
-Read the [root guide](../CONTRIBUTING.md) first — it lists the required Terraform, TFLint, and AWS CLI versions. The Terraform commands run from `infrastructure/`, unlike the rest of the repository.
+Read the [root guide](../CONTRIBUTING.md) first, which lists the required Terraform, TFLint, and AWS CLI versions.
 
 > [!important]
-> [`CLAUDE.md`](./CLAUDE.md) states what must never break here, starting with the one that costs money: no `apply`, no `destroy`, and no mutating `aws` command without explicit confirmation.
+> This is live production and it costs money. [`CLAUDE.md`](./CLAUDE.md) states what must never break and [how to add a resource](./CLAUDE.md#adding-a-resource).
 
 ## Credentials
 
-Create an access key under [IAM / Security Credentials](https://us-east-1.console.aws.amazon.com/iam/home?region=us-east-1#/security_credentials/access-key-wizard) and store it with `aws configure`; Terraform picks it up automatically for the `aws` provider.
+Create an access key under [IAM / Security Credentials](https://us-east-1.console.aws.amazon.com/iam/home?region=us-east-1#/security_credentials/access-key-wizard) and store it, and Terraform picks it up:
 
 ```shell
 aws configure
 aws sts get-caller-identity  # verify the account and user
 ```
 
-## The Command Flow
+## Changing the Environment
 
-Every change goes through the same sequence:
+Run the Terraform commands from `infrastructure/`, unlike the rest of the repository:
 
 ```shell
 cd infrastructure/
@@ -25,29 +25,18 @@ terraform fmt
 tflint --init && tflint
 terraform validate
 terraform plan
-terraform apply
 ```
 
-[`main-deploy.yml`](../.github/workflows/main-deploy.yml) runs exactly this sequence with `-check` and `-auto-approve`, so a change that fails locally fails the deploy.
+Pushing to `main` applies the change, because [`main-deploy.yml`](../.github/workflows/main-deploy.yml) runs the same sequence with `fmt -check` and then `apply -auto-approve`. A change that fails locally fails the deploy.
 
 ## Deploying by Hand
 
-Only needed when the workflow cannot run. Build first, then sync the export and invalidate:
+Deploy by hand only when the workflow cannot run. Run `terraform apply` after the plan above, then build, sync, and invalidate from the repository root:
 
 ```shell
 npm run build
-(cd infrastructure/
-aws s3 sync ../source/export "s3://$(terraform output -raw site_bucket_name)" --delete --exclude "*.DS_Store"
-aws cloudfront create-invalidation --distribution-id "$(terraform output -raw cloudfront_distribution_id)" --paths "/*")
+aws s3 sync source/export "s3://$(terraform -chdir=infrastructure output -raw site_bucket_name)" --delete --exclude "*.DS_Store"
+aws cloudfront create-invalidation --distribution-id "$(terraform -chdir=infrastructure output -raw cloudfront_distribution_id)" --paths "/*"
 ```
 
-An invalidation empties the edge caches, so the first visitor to each page pays for a full origin fetch. Running `cloudfront-warm.sh` afterwards absorbs that — [`scripts/README.md`](../scripts/README.md) says what it does and how to run it.
-
-## Adding a Resource
-
-A new resource follows the conventions the existing ones already carry:
-
-- **Attach the Tags**: `local.shared_tags`, or `local.module_tags` when the resource belongs to the site itself rather than the account
-- **Build the Name from `locals`**: Never write `siegesailor-website-production-…` into a resource
-- **Move Rather Than Recreate**: Renaming a resource means adding a `moved` block, and the existing ones are there because addresses changed and the state must follow
-- **Prefer a Well-Known Module**: A `terraform-aws-modules/*` module with a `~>` pin, as the existing S3, ACM, and CloudFront resources do
+An invalidation empties the edge caches, so the next visitor to each page waits for S3. Run [`cloudfront-warm.sh`](../scripts/README.md) afterwards to fill them again.
