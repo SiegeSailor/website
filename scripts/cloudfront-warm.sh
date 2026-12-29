@@ -39,7 +39,8 @@ list_sitemap_urls() {
 #   The status of every page requested; exits 1 unless all of them return 200
 #######################################
 main() {
-  if [ ! -f "package.json" ]; then
+  # Only the root has a lockfile; source/ has a package.json of its own.
+  if [ ! -f "package-lock.json" ]; then
     echo -e "${YELLOW}[ERROR] This script must be run from the root directory${NONE}" >&2
     exit 1
   fi
