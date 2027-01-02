@@ -106,7 +106,8 @@ resource "aws_cloudfront_origin_request_policy" "comments" {
   }
 }
 
-# Rewrites extensionless routes to the exported `.html` files in S3.
+# Redirects `/blog` home, and rewrites extensionless routes to the exported
+# `.html` files in S3.
 resource "aws_cloudfront_function" "rewrite_static_routes" {
   name    = "${local.project}-${local.environment}-${local.module}-rewrite-static-routes"
   runtime = "cloudfront-js-2.0"
@@ -117,6 +118,13 @@ resource "aws_cloudfront_function" "rewrite_static_routes" {
       var uri = request.uri;
       if (uri.endsWith("/") && uri !== "/") {
         uri = uri.slice(0, -1);
+      }
+      if (uri === "/blog") {
+        return {
+          statusCode: 302,
+          statusDescription: "Found",
+          headers: { location: { value: "/" } },
+        };
       }
       if (uri === "/" || uri === "") {
         request.uri = "/index.html";

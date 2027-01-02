@@ -21,7 +21,7 @@ Each file in `infrastructure/` describes 1 part of the environment:
 
 ## How a Request Is Served
 
-The site bucket blocks all public access, and only CloudFront can read it, through an Origin Access Control. A static export has no server to route requests, so a CloudFront function rewrites `/` to `/index.html` and `/about` to `/about.html`. S3 answers a missing file with 403, so both 403 and 404 show `/404.html`.
+The site bucket blocks all public access, and only CloudFront can read it, through an Origin Access Control. A static export has no server to route requests, so a CloudFront function rewrites `/` to `/index.html` and `/about` to `/about.html`, and redirects `/blog` to `/`. S3 answers a missing file with 403, so both 403 and 404 show `/404.html`.
 
 HTML and documents are cached for 300 seconds by default and 3,600 at most, and every deploy invalidates them. `/_next/static/*` and `/images/*` use the AWS-managed `CachingOptimized` policy.
 
