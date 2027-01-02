@@ -60,7 +60,7 @@ const MEDIA: TMedia[] = [
   },
 ];
 
-// "/blog" is a route prefix for article pages, not a page of its own; it carries
+// "/blog" is a route prefix for article pages and only redirects home; it carries
 // a title so the article header can name the section.
 const ROUTE_TITLES: TRouteTitle[] = [
   { path: "/", title: "Home" },

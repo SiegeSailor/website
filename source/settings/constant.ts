@@ -12,16 +12,13 @@ export const TECHNOLOGY_SET = new Set(TECHNOLOGIES);
 // Paths are routing, so they stay in code and stay typed; the *titles* for these
 // paths are content, in settings/content.ts, read server-side through
 // `getSite().titleOf`. "/blog" is a route *prefix* for article pages
-// (/blog/[date]) — there is no /blog index page, so it is not a typedRoutes
-// `Route` on its own.
+// (/blog/[date]) — on its own it only redirects home.
 export const ROUTES = {
   home: "/",
   blog: "/blog",
   about: "/about",
 } as const satisfies Record<string, string>;
 
-// "/blog" has no page of its own, so typedRoutes does not know it as a `Route`;
-// the cast is what the previous title-keyed map was doing implicitly.
 export const ROUTE_HOME = ROUTES.home as Route;
 export const ROUTE_BLOG = ROUTES.blog as Route;
 

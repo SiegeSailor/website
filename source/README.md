@@ -21,6 +21,7 @@ Every route is exported as a static file:
 
 - `/`: An intro and the article list, grouped by year. Its filters live in the URL, e.g., `/?q=release&category=DevOps&tech=GitLab,NPM`, so a link can open it pre-filtered
 - `/about`: The profile
+- `/blog`: A redirect to `/`
 - `/blog/<YYYY-MM-DD>`: 1 article, with its sections, its neighbors, and its comments
 - `/feed.xml`: The RSS feed
 
