@@ -1,12 +1,9 @@
-import { Alert, Button } from "@heroui/react";
 import type { Viewport } from "next";
 
 import { globalViewport } from "@/settings/heads";
 import { createPageTitle } from "@/helpers/utility";
 import { getSite } from "@/settings/content";
-import { ROUTE_HOME } from "@/settings/constant";
-import DivisionCenter from "@/components/DivisionCenter";
-import Link from "@/components/Link";
+import Message from "@/components/Message";
 import TextRoute from "@/components/TextRoute";
 
 export const viewport: Viewport = globalViewport;
@@ -18,28 +15,18 @@ export default async function () {
   const { site } = await getSite();
 
   return (
-    <DivisionCenter>
+    <>
       <title>{createPageTitle(site.title, "Not Found")}</title>
 
-      <Alert
-        color="warning"
-        classNames={{ title: "font-medium" }}
-        description={`This article couldn’t be found. Double-check the address or go back home.`}
-        title={
+      <Message
+        label={
           <>
-            Not Found: <TextRoute />
+            404 · <TextRoute />
           </>
         }
-        variant="faded"
-      >
-        <div className="flex gap-2 mt-2">
-          <Link href={ROUTE_HOME} underline="none">
-            <Button color="warning" size="md" variant="solid">
-              {"Home"}
-            </Button>
-          </Link>
-        </div>
-      </Alert>
-    </DivisionCenter>
+        title="Article not found"
+        description="This article couldn’t be found. Double-check the address or go back to the articles."
+      />
+    </>
   );
 }

@@ -6,7 +6,6 @@ import NextTopLoader from "nextjs-toploader";
 
 import "@/styles/global.css";
 import { globalFontRoboto, globalViewport } from "@/settings/heads";
-import DivisionCenter from "@/components/DivisionCenter";
 import Error from "@/app/error";
 import Provider from "@/components/Provider";
 
@@ -42,10 +41,7 @@ export default function ({
       </head>
       <body
         suppressHydrationWarning
-        className={clsx(
-          globalFontRoboto.className,
-          "bg-danger-100 overscroll-none",
-        )}
+        className={clsx(globalFontRoboto.className, "overscroll-none")}
       >
         <Provider>
           <NextTopLoader
@@ -53,10 +49,8 @@ export default function ({
             showSpinner={false}
           />
 
-          <main className="h-screen mx-auto px-4">
-            <DivisionCenter>
-              <Error error={error} reset={reset} />
-            </DivisionCenter>
+          <main className="min-h-screen w-full max-w-2xl mx-auto px-6 py-10">
+            <Error error={error} reset={reset} />
           </main>
         </Provider>
       </body>
