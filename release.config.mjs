@@ -1,6 +1,8 @@
 export default {
   branches: ["main"],
   plugins: [
+    // Keep the `conventionalcommits` preset on 9.x until the notes generator uses
+    // `conventional-changelog-writer` 9, or every release note comes out empty.
     ["@semantic-release/commit-analyzer", { preset: "conventionalcommits" }],
     [
       "@semantic-release/release-notes-generator",
